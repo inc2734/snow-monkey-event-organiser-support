@@ -14,26 +14,23 @@
 	<header class="page-header">
 		<h1 class="page-title">
 		<?php
+		$date_format = '';
 		if ( eo_is_event_archive( 'day' ) ) {
-			// Viewing date archive.
-			// phpcs:disable WordPress.WP.I18n.TextDomainMismatch
-			esc_html_e( 'Events: ', 'eventorganiser' ) . ' ' . eo_get_event_archive_date( 'jS F Y' );
-			// phpcs:enable
+			$date_format = 'jS F Y';
 		} elseif ( eo_is_event_archive( 'month' ) ) {
-			// Viewing month archive.
-			// phpcs:disable WordPress.WP.I18n.TextDomainMismatch
-			esc_html_e( 'Events: ', 'eventorganiser' ) . ' ' . eo_get_event_archive_date( 'F Y' );
-			// phpcs:enable
+			$date_format = 'F Y';
 		} elseif ( eo_is_event_archive( 'year' ) ) {
-			// Viewing year archive.
-			// phpcs:disable WordPress.WP.I18n.TextDomainMismatch
-			esc_html_e( 'Events: ', 'eventorganiser' ) . ' ' . eo_get_event_archive_date( 'Y' );
-			// phpcs:enable
-		} else {
-			// phpcs:disable WordPress.WP.I18n.TextDomainMismatch
-			esc_html_e( 'Events', 'eventorganiser' );
-			// phpcs:enable
+			$date_format = 'Y';
 		}
+
+		// phpcs:disable WordPress.WP.I18n.TextDomainMismatch
+		if ( $date_format ) {
+			/* translators: %s: Event archive date. */
+			echo esc_html( sprintf( __( 'Events: %s', 'eventorganiser' ), eo_get_event_archive_date( $date_format ) ) );
+		} else {
+			esc_html_e( 'Events', 'eventorganiser' );
+		}
+		// phpcs:enable
 		?>
 		</h1>
 	</header>
