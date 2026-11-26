@@ -56,7 +56,8 @@ class Front {
 	public function _expand_get_template_part( $expand, $args ) {
 		if (
 			( 'templates/view/content' === $args['slug'] && 'event' === $args['name'] ) ||
-			( 'templates/view/archive' === $args['slug'] && 'event' === $args['name'] )
+			( 'templates/view/archive' === $args['slug'] && 'event' === $args['name'] ) ||
+			( 'templates/view/taxonomy' === $args['slug'] && in_array( $args['name'], array( 'event-category', 'event-tag', 'event-venue' ), true ) )
 		) {
 			return true;
 		}

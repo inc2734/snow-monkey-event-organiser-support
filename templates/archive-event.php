@@ -13,11 +13,12 @@ $layout = get_theme_mod( 'archive-event-layout' );
 $layout = $layout ? $layout : $default_layout;
 
 Controller::layout( $layout );
-if ( have_posts() ) {
-	$archive_view = get_theme_mod( 'event-archive-view' );
-	$archive_view = $archive_view ? $archive_view : 'event';
 
-	Controller::render( 'archive', $archive_view );
+$archive_view = get_theme_mod( 'event-archive-view' );
+if ( ! $archive_view && is_tax( array( 'event-category', 'event-tag', 'event-venue' ) ) ) {
+	Controller::render( 'taxonomy', get_queried_object()->taxonomy );
+} elseif ( have_posts() ) {
+	Controller::render( 'archive', $archive_view ? $archive_view : 'event' );
 } else {
 	Controller::render( 'none' );
 }
