@@ -8,7 +8,7 @@
  */
 ?>
 
-<div id="primary" role="main" class="content-area">
+<div class="content-area">
 
 	<!-- Page header, display category title-->
 	<header class="page-header">
@@ -36,4 +36,4 @@
 
 	<?php eo_get_template_part( 'eo-loop-events' ); // Lists the events. ?>
 
-</div><!-- #primary -->
+</div><!-- .content-area -->

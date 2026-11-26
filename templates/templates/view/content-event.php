@@ -8,8 +8,8 @@
  */
 ?>
 
-<div id="primary">
-	<div id="content" role="main">
+<div>
+	<div id="content">
 
 		<?php
 		while ( have_posts() ) :
@@ -74,4 +74,4 @@
 		<?php endwhile; // end of the loop. ?>
 
 	</div><!-- #content -->
-</div><!-- #primary -->
+</div>
